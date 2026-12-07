@@ -34,6 +34,25 @@ dms plugins install dockerManager
 4. Install and enable Docker Manager
 5. Add "Docker Manager" to your DankBar widgets list
 
+### Nix
+
+The flake provides the plugin directory as a package.
+Add it as an input and link it into DMS's plugin folder, for example with Home Manager:
+
+```nix
+# flake.nix
+inputs.dms-docker-manager = {
+  url = "github:LuckShiba/DmsDockerManager";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+
+# Home Manager module
+xdg.configFile."DankMaterialShell/plugins/DockerManager".source =
+  inputs.dms-docker-manager.packages.${pkgs.stdenv.hostPlatform.system}.default;
+```
+
+Then enable "Docker Manager" in Settings -> Plugins and add it to your DankBar widgets list.
+
 ### Manual
 
 1. Copy plugin directory to `~/.config/DankMaterialShell/plugins/DockerManager`
